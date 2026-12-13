@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Slides — OpenClaw Consultant</title>
 <meta name="description" content="Slide decks from OpenClaw Consultant">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="noindex,follow">
     <meta property="og:title" content="Slides — OpenClaw Consultant">
     <meta property="og:description" content="Slide decks from OpenClaw Consultant">
     <meta property="og:url" content="https://openclawconsultant.com/guides">
@@ -154,7 +154,7 @@ async function loadDeck(slug) {
     document.getElementById('viewer').style.display = 'flex';
     render();
   } catch (e) {
-    document.getElementById('listing').innerHTML = '<h1 style="padding:60px 24px">Deck not found.</h1><p style="padding:0 24px"><a href="/guides" style="color:var(--accent)">← Back to decks</a></p>';
+    document.getElementById('listing').innerHTML = '<h1 style="padding:60px 24px">Deck not found.</h1><p style="padding:0 24px"><a href="/guides/" style="color:var(--accent)">← Back to decks</a></p>';
   }
 }
 

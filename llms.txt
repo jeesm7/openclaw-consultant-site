@@ -1,10 +1,10 @@
 # OpenClaw Consultant
 
-> Jess Mason is an OpenClaw implementation consultant who builds, deploys, and optimizes AI agents and digital employees for businesses. She handles the full stack: discovery, architecture, integration, security hardening, and training.
+> Jess Mason is an OpenClaw implementation consultant who builds, deploys, and optimizes AI agents and digital employees for businesses. He handles the full stack: discovery, architecture, integration, security hardening, and training.
 
 OpenClaw is an open-source AI assistant platform that goes far beyond a chatbot. It reasons autonomously, runs complex workflows, connects to existing business tools, and operates 24/7 across Telegram, WhatsApp, Discord, Slack, email, and more. Think of it as hiring a senior AI employee rather than installing a widget.
 
-Jess Mason runs OpenClaw Consultant as the consulting arm, and NovaSoft AI (novasoftai.com) as the agency building production-grade AI systems — voice agents, lead qualification pipelines, and full-stack AI operations. She has a YouTube channel (@JessAutomates) where she teaches OpenClaw to thousands of people.
+Jess Mason runs OpenClaw Consultant as the consulting arm. He is also Chief Agent Architect at Cyndra AI (cyndra.ai), which builds AI employees that show up where teams already work — Slack, Teams, Telegram, WhatsApp. He has a YouTube channel (@JessAutomates) where he teaches OpenClaw to thousands of people.
 
 The consulting engagement covers four stages: (1) Discovery — mapping your business, tools, and goals; (2) Custom Roadmap & Prompt Package — written plan plus prompts built for your exact operations; (3) Full Setup & Integration — deploying on a dedicated Mac Mini or VPS, connecting CRM, email, calendar, messaging, and databases; (4) Training & Ongoing Support — hands-on handoff and continuous refinement.
 
@@ -15,8 +15,8 @@ Pricing starts at $1,997 for a barebones setup. Priced by the value of the role 
 ## Pages
 
 - [Home](https://openclawconsultant.com/): Overview of services, how it works, what OpenClaw is, and how to book a call
-- [OpenClaw Book](https://openclawconsultant.com/openclaw-book): Free resource — a written guide on getting started with OpenClaw
-- [Setup Guide](https://openclawconsultant.com/guide): Step-by-step guide to setting up OpenClaw
+- [OpenClaw Book](https://openclawconsultant.com/openclaw-book/): Free resource — a written guide on getting started with OpenClaw
+- [Reviews](https://openclawconsultant.com/reviews/): Client testimonials and results from OpenClaw deployments
 
 ## Book a Call
 
@@ -24,6 +24,6 @@ Pricing starts at $1,997 for a barebones setup. Priced by the value of the role 
 
 ## Optional
 
-- [NovaSoft AI](https://novasoftai.com): Agency arm — production AI systems including voice agents and automation pipelines
+- [Cyndra AI](https://cyndra.ai): AI employees that plug into Slack, Teams, Telegram, and WhatsApp. Jess is Chief Agent Architect.
 - [YouTube — @JessAutomates](https://www.youtube.com/@JessAutomates): Free tutorials on OpenClaw setup, optimization, and real business use cases
 - [Skool Community](https://www.skool.com/openclaw-mastery): Paid community for OpenClaw users — $49/month

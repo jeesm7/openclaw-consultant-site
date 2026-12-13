@@ -20,13 +20,13 @@
     })(window, document, "clarity", "script", "va0mgvq1ql");
     </script>
     <title>The OpenClaw Book — Free AI Agent Guide (10 Chapters) | Read Now</title>
-    <meta name="description" content="Master OpenClaw AI agents with this free 10-chapter guide. Learn architecture, skills, prompting, sub-agents &amp; security with real examples. Start reading now.">
+    <meta name="description" content="Master OpenClaw AI agents with this free 10-chapter guide. Architecture, skills, prompting, sub-agents, security, real examples. Start reading.">
     
-    <link rel="canonical" href="https://openclawconsultant.com/openclaw-book">
+    <link rel="canonical" href="https://openclawconsultant.com/openclaw-book/">
     
     <meta property="og:title" content="The OpenClaw Book — Free AI Agent Guide (10 Chapters) | Read Now">
-    <meta property="og:description" content="Master OpenClaw AI agents with this free 10-chapter guide. Learn architecture, skills, prompting, sub-agents &amp; security with real examples. Start reading now.">
-    <meta property="og:url" content="https://openclawconsultant.com/openclaw-book">
+    <meta property="og:description" content="Master OpenClaw AI agents with this free 10-chapter guide. Architecture, skills, prompting, sub-agents, security, real examples. Start reading.">
+    <meta property="og:url" content="https://openclawconsultant.com/openclaw-book/">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="OpenClaw Consulting">
     
@@ -35,7 +35,7 @@
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="The OpenClaw Book — Free AI Agent Guide (10 Chapters) | Read Now">
-    <meta name="twitter:description" content="Master OpenClaw AI agents with this free 10-chapter guide. Learn architecture, skills, prompting, sub-agents &amp; security with real examples. Start reading now.">
+    <meta name="twitter:description" content="Master OpenClaw AI agents with this free 10-chapter guide. Architecture, skills, prompting, sub-agents, security, real examples. Start reading.">
     <meta name="twitter:image" content="https://openclawconsultant.com/og-image.png">
     
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -747,8 +747,8 @@
             <a href="/" class="nav-logo"><img src="/logo.png" alt="OpenClaw" style="height:32px;width:32px;border-radius:6px;vertical-align:middle;margin-right:0.5rem;object-fit:cover;">Open<span>Claw</span></a>
             <div class="nav-links">
                 <a href="/" class="nav-link">Home</a>
-                <a href="/openclaw-book" class="nav-link active">The Book</a>
-                <a href="/guide" class="nav-link">Setup Guide</a>
+                <a href="/openclaw-book/" class="nav-link active">The Book</a>
+                <a href="/reviews/" class="nav-link">Reviews</a>
                 <a href="https://cal.com/jess-mason/openclaw-consultation" class="nav-cta">Book a call</a>
             </div>
         </div>
@@ -934,7 +934,7 @@ and suggest 5 specific ways you can help me starting today.</code>
                 <div class="cta-duo__side">
                     <h3>Every chapter has a matching mini lesson</h3>
                     <p>Copy-paste prompts, real configs, and step-by-step walkthroughs from people actually running OpenClaw. Easier to digest than the full book.</p>
-                    <a href="/guide" class="btn">BROWSE THE LESSONS <span class="arrow">&rarr;</span></a>
+                    <a href="/openclaw-book/#table-of-contents" class="btn">BROWSE THE LESSONS <span class="arrow">&rarr;</span></a>
                 </div>
             </div>
         </div>
@@ -1876,7 +1876,7 @@ to verify manually from a separate terminal.</code>
                 <p>If you have done all of that, go to Chapter 10 and run the security hardening checklist. Then come back to Chapter 9 and pick the use cases that match your business.</p>
                 <p>The agents that produce the best results are the ones whose owners invest time in planning, feedback, and optimization. Not the ones with the most expensive models or the most tools connected. The compounding effect of good feedback, clean context files, and well-designed skills makes every month better than the last.</p>
                 <p>Your AI agent gets better every single day. Make sure you do too.</p>
-                <p style="margin-top:2rem;"><strong>Next steps:</strong> Check out our <a href="/guide">step-by-step setup guide</a> for a quick-start walkthrough, or <a href="/">visit our homepage</a> to learn about our consulting services. Ready to get expert help? <a href="https://cal.com/jess-mason/openclaw-consultation">Book a strategy call</a>.</p>
+                <p style="margin-top:2rem;"><strong>Next steps:</strong> Read the chapter on <a href="#chapter-1">getting started</a>, or <a href="/">visit our homepage</a> to learn about our consulting services. Ready to get expert help? <a href="https://cal.com/jess-mason/openclaw-consultation">Book a strategy call</a>.</p>
             </div>
         </div>
     </section>
@@ -1890,7 +1890,7 @@ to verify manually from a separate terminal.</code>
             <p>&copy; 2025 Jess Stetson Mason / OpenClaw Consulting</p>
             <p style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;">
                 <a href="https://www.openclawexperts.io/experts/setup/jess-stetson-mason" style="color:var(--accent);font-weight:600;">&#10003; Certified OpenClaw Expert</a>
-                <a href="https://novasoftai.com">NovaSoft AI</a>
+                <a href="https://cyndra.ai">Cyndra AI</a>
                 <a href="https://openclawsetup.xyz">OpenClaw Setup</a>
                 <a href="/">OpenClaw Consulting</a>
             </p>
@@ -2012,6 +2012,19 @@ to verify manually from a separate terminal.</code>
           data.ctaClicks++;
           save(data);
           sendAlert('CTA clicked on guide: ' + (el.textContent || '').trim().substring(0,50), data);
+          // GA4 conversion event for Cal.com booking clicks (audit Fix 1)
+          try {
+            var href = el.getAttribute('href') || '';
+            if (href.indexOf('cal.com') !== -1 && typeof gtag === 'function') {
+              var label = (el.textContent || '').trim().substring(0, 50) || (window.location.pathname || '/openclaw-book/');
+              gtag('event', 'book_call_click', {
+                event_category: 'engagement',
+                event_label: label,
+                link_url: href,
+                value: 1
+              });
+            }
+          } catch(e) {}
         });
       });
 
@@ -2038,12 +2051,16 @@ to verify manually from a separate terminal.</code>
         var email = form.querySelector('input[name="email"]').value;
         btn.disabled = true;
         btn.textContent = '...';
+        // GA4 form_start event (audit Fix 1)
+        try { if (typeof gtag === 'function') gtag('event', 'form_start', { event_category: 'newsletter', event_label: source || 'book' }); } catch(e) {}
         fetch('/api/newsletter', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email: email, source: source })
         }).then(function(r) { return r.json(); }).then(function(data) {
             if (data.success) {
+                // GA4 form_submit_success (audit Fix 1)
+                try { if (typeof gtag === 'function') gtag('event', 'form_submit_success', { event_category: 'newsletter', event_label: source || 'book', value: 1 }); } catch(e) {}
                 msg.style.color = 'var(--accent)';
                 msg.textContent = data.message === 'already_subscribed' ? "You're already on the list! 🤙" : "You're in! Keep an eye on your inbox. 🎯";
                 form.querySelector('input[name="email"]').value = '';

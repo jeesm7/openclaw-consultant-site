@@ -12,13 +12,13 @@
       gtag('config', 'G-1RKJ2SNMH4');
     </script>
     <title>OpenClaw Consultant Reviews — Client Results & Testimonials</title>
-    <meta name="description" content="See what businesses say about working with Jess Mason on OpenClaw deployments. Real client results, case studies, and ROI breakdowns from AI agent implementations.">
+    <meta name="description" content="See what businesses say about working with Jess Mason on OpenClaw deployments. Real client results, case studies, ROI from AI agent rollouts.">
     
-    <link rel="canonical" href="https://openclawconsultant.com/reviews">
+    <link rel="canonical" href="https://openclawconsultant.com/reviews/">
     
     <meta property="og:title" content="OpenClaw Consultant Reviews — Client Results & Testimonials">
-    <meta property="og:description" content="See what businesses say about working with Jess Mason on OpenClaw deployments. Real client results, case studies, and ROI breakdowns from AI agent implementations.">
-    <meta property="og:url" content="https://openclawconsultant.com/reviews">
+    <meta property="og:description" content="See what businesses say about working with Jess Mason on OpenClaw deployments. Real client results, case studies, ROI from AI agent rollouts.">
+    <meta property="og:url" content="https://openclawconsultant.com/reviews/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="OpenClaw Consulting">
     
@@ -27,7 +27,7 @@
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="OpenClaw Consultant Reviews — Client Results & Testimonials">
-    <meta name="twitter:description" content="See what businesses say about working with Jess Mason on OpenClaw deployments. Real client results, case studies, and ROI breakdowns from AI agent implementations.">
+    <meta name="twitter:description" content="See what businesses say about working with Jess Mason on OpenClaw deployments. Real client results, case studies, ROI from AI agent rollouts.">
     <meta name="twitter:image" content="https://openclawconsultant.com/og-image.png">
     
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
@@ -225,16 +225,8 @@
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "OpenClaw Consulting — Jess Stetson Mason",
-        "url": "https://openclawconsultant.com",
-        "description": "AI agent consulting and OpenClaw setup services for businesses.",
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "5",
-            "bestRating": "5",
-            "worstRating": "1",
-            "ratingCount": "12",
-            "reviewCount": "12"
-        }
+        "url": "https://openclawconsultant.com/",
+        "description": "AI agent consulting and OpenClaw setup services for businesses."
     }
     </script>
 </head>
@@ -245,8 +237,8 @@
             <a href="/" class="nav-logo"><img src="/logo.png" alt="OpenClaw" width="32" height="32" loading="lazy" style="height:32px;width:32px;border-radius:6px;vertical-align:middle;margin-right:0.5rem;object-fit:cover;">Open<span>Claw</span></a>
             <div style="display:flex;gap:2rem;align-items:center;">
                 <a href="/">Home</a>
-                <a href="/openclaw-book">The Book</a>
-                <a href="/reviews">Reviews</a>
+                <a href="/openclaw-book/">The Book</a>
+                <a href="/reviews/">Reviews</a>
                 <a href="https://cal.com/jess-mason/openclaw-consultation">Book a Call</a>
             </div>
         </div>
@@ -423,9 +415,29 @@
         <div class="wrap">
             <p>© 2026 OpenClaw Consulting by Jess Mason. All rights reserved.</p>
             <p style="margin-top: 1rem;">
-                <a href="/">Home</a> • <a href="/openclaw-book">The Book</a> • <a href="https://www.youtube.com/@jessautomates">YouTube</a> • <a href="https://www.skool.com/openclaw-mastery">Community</a>
+                <a href="/">Home</a> • <a href="/openclaw-book/">The Book</a> • <a href="https://www.youtube.com/@jessautomates">YouTube</a> • <a href="https://www.skool.com/openclaw-mastery">Community</a>
             </p>
         </div>
     </footer>
+<script>
+  // GA4 book_call_click conversion event for Cal.com CTAs (audit Fix 1)
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('a[href*="cal.com"]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        try {
+          if (typeof gtag === 'function') {
+            var label = (el.textContent || '').trim().substring(0, 50) || '/reviews/';
+            gtag('event', 'book_call_click', {
+              event_category: 'engagement',
+              event_label: label,
+              link_url: el.getAttribute('href') || '',
+              value: 1
+            });
+          }
+        } catch(e) {}
+      });
+    });
+  });
+</script>
 </body>
 </html>
