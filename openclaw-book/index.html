@@ -53,11 +53,10 @@
         "@type": "Book",
         "name": "The OpenClaw Book",
         "description": "The definitive guide to mastering your OpenClaw AI agent. Covers architecture, setup, skills, prompting, planning, optimization, proactive AI, sub-agents, real-world use cases, and security hardening.",
-        "author": { "@type": "Person", "name": "Jess Stetson Mason" },
+        "author": { "@type": "Person", "@id": "https://jessautomates.me/#jess", "name": "Jess Stetson Mason", "url": "https://jessautomates.me/" },
         "publisher": { "@type": "Organization", "name": "OpenClaw Consulting" },
-        "url": "https://openclawconsultant.com/openclaw-book",
+        "url": "https://openclawconsultant.com/openclaw-book/",
         "inLanguage": "en",
-        "numberOfPages": "10",
         "genre": "Technology",
         "about": { "@type": "Thing", "name": "OpenClaw AI Assistant Platform" }
     }
@@ -68,12 +67,13 @@
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "The OpenClaw Book: The Complete Guide to Mastering Your AI Agent",
-        "author": { "@type": "Person", "name": "Jess Stetson Mason" },
+        "author": { "@type": "Person", "@id": "https://jessautomates.me/#jess", "name": "Jess Stetson Mason", "url": "https://jessautomates.me/" },
         "publisher": { "@type": "Organization", "name": "OpenClaw Consulting", "url": "https://openclawconsultant.com" },
         "datePublished": "2025-01-01",
-        "dateModified": "2026-02-14",
-        "url": "https://openclawconsultant.com/openclaw-book",
-        "mainEntityOfPage": "https://openclawconsultant.com/openclaw-book",
+        "dateModified": "2026-12-12",
+        "image": "https://openclawconsultant.com/og-image.png",
+        "url": "https://openclawconsultant.com/openclaw-book/",
+        "mainEntityOfPage": "https://openclawconsultant.com/openclaw-book/",
         "description": "Free 10-chapter OpenClaw guide covering setup, skills, prompting, proactive automation, sub-agents, SEO, and security hardening."
     }
     </script>
@@ -84,7 +84,7 @@
         "@type": "BreadcrumbList",
         "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://openclawconsultant.com/" },
-            { "@type": "ListItem", "position": 2, "name": "The OpenClaw Book", "item": "https://openclawconsultant.com/openclaw-book" }
+            { "@type": "ListItem", "position": 2, "name": "The OpenClaw Book", "item": "https://openclawconsultant.com/openclaw-book/" }
         ]
     }
     </script>
@@ -697,9 +697,9 @@
             .compare-grid { grid-template-columns: 1fr; }
             footer .footer-wrap { flex-direction: column; gap: 0.5rem; text-align: center; }
         }
-        /* Chapter accordion - collapsed by default on mobile */
-        .chapter { display: none; }
-        .chapter.open { display: block; }
+        /* Only collapse chapters with working controls. Keep the closing section visible. */
+        .chapter.collapsible:not(.open) { display: none; }
+        .chapter .reveal { opacity: 1; transform: none; }
         .chapter-toggle {
             display: flex;
             align-items: center;
@@ -1871,12 +1871,13 @@ to verify manually from a separate terminal.</code>
             <div class="reveal">
                 <h2>What Comes Next</h2>
                 <p>You have read the complete openclaw book. Ten chapters covering everything from architecture and setup to security hardening and multi-agent workflows. That is the knowledge. Now the question is implementation.</p>
+                <p>Moving a working agent into a team workflow? Use this <a href="https://www.cyndra.ai/blog/ai-agent-integration-and-rollout">six-step integration and rollout guide</a> to plan the pilot and decide when to expand it.</p>
                 <p>If you are just getting started, go back to Chapter 2 and follow the setup guide. Get your agent running, connect your first tools, and start with the onboarding interview. The first week is about building the relationship with your agent and understanding what it can do.</p>
                 <p>If you have been running OpenClaw for a while, go to Chapter 6 and run the audit prompt. Then set up heartbeats (Chapter 7) and your first sub-agent (Chapter 8). These are the features that transform an assistant into an autonomous team member.</p>
                 <p>If you have done all of that, go to Chapter 10 and run the security hardening checklist. Then come back to Chapter 9 and pick the use cases that match your business.</p>
                 <p>The agents that produce the best results are the ones whose owners invest time in planning, feedback, and optimization. Not the ones with the most expensive models or the most tools connected. The compounding effect of good feedback, clean context files, and well-designed skills makes every month better than the last.</p>
                 <p>Your AI agent gets better every single day. Make sure you do too.</p>
-                <p style="margin-top:2rem;"><strong>Next steps:</strong> Read the chapter on <a href="#chapter-1">getting started</a>, or <a href="/">visit our homepage</a> to learn about our consulting services. Ready to get expert help? <a href="https://cal.com/jess-mason/openclaw-consultation">Book a strategy call</a>.</p>
+                <p style="margin-top:2rem;"><strong>Next steps:</strong> Read the chapter on <a href="#ch1">getting started</a>, or <a href="/">visit our homepage</a> to learn about our consulting services. Ready to get expert help? <a href="https://cal.com/jess-mason/openclaw-consultation">Book a strategy call</a>.</p>
             </div>
         </div>
     </section>
@@ -1890,7 +1891,7 @@ to verify manually from a separate terminal.</code>
             <p>&copy; 2025 Jess Stetson Mason / OpenClaw Consulting</p>
             <p style="display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center;">
                 <a href="https://www.openclawexperts.io/experts/setup/jess-stetson-mason" style="color:var(--accent);font-weight:600;">&#10003; Certified OpenClaw Expert</a>
-                <a href="https://cyndra.ai">Cyndra AI</a>
+                <a href="https://www.cyndra.ai/">Cyndra AI</a>
                 <a href="https://openclawsetup.xyz">OpenClaw Setup</a>
                 <a href="/">OpenClaw Consulting</a>
             </p>
@@ -2106,6 +2107,14 @@ to verify manually from a separate terminal.</code>
         btn.className = 'chapter-toggle';
         btn.setAttribute('role', 'button');
         btn.setAttribute('tabindex', '0');
+        btn.setAttribute('aria-controls', id);
+        btn.setAttribute('aria-expanded', 'false');
+        btn.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                btn.click();
+            }
+        });
         btn.innerHTML = '<span><span class="ch-num">Chapter ' + (i + 1) + '</span> ' + chapters[id] + '</span><span class="ch-arrow">▼</span>';
         
         var wrap = document.createElement('div');
@@ -2113,16 +2122,18 @@ to verify manually from a separate terminal.</code>
         wrap.appendChild(btn);
         
         section.parentNode.insertBefore(wrap, section);
+        section.classList.add('collapsible');
         
         btn.addEventListener('click', function() {
             var isOpen = section.classList.contains('open');
             // Close all
             document.querySelectorAll('.chapter').forEach(function(ch) { ch.classList.remove('open'); });
-            document.querySelectorAll('.chapter-toggle').forEach(function(t) { t.classList.remove('active'); });
+            document.querySelectorAll('.chapter-toggle').forEach(function(t) { t.classList.remove('active'); t.setAttribute('aria-expanded', 'false'); });
             // Toggle this one
             if (!isOpen) {
                 section.classList.add('open');
                 btn.classList.add('active');
+                btn.setAttribute('aria-expanded', 'true');
                 section.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         });
@@ -2131,15 +2142,15 @@ to verify manually from a separate terminal.</code>
     // Handle direct hash links (from TOC)
     function openFromHash() {
         var hash = window.location.hash.replace('#', '');
-        if (hash && document.getElementById(hash)) {
+        if (/^ch(?:[1-9]|10)$/.test(hash) && document.getElementById(hash)) {
             document.querySelectorAll('.chapter').forEach(function(ch) { ch.classList.remove('open'); });
-            document.querySelectorAll('.chapter-toggle').forEach(function(t) { t.classList.remove('active'); });
+            document.querySelectorAll('.chapter-toggle').forEach(function(t) { t.classList.remove('active'); t.setAttribute('aria-expanded', 'false'); });
             var section = document.getElementById(hash);
             section.classList.add('open');
             // Find matching toggle
             var toggles = document.querySelectorAll('.chapter-toggle');
             var idx = parseInt(hash.replace('ch', '')) - 1;
-            if (toggles[idx]) toggles[idx].classList.add('active');
+            if (toggles[idx]) { toggles[idx].classList.add('active'); toggles[idx].setAttribute('aria-expanded', 'true'); }
             setTimeout(function() { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
         }
     }

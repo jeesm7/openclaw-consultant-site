@@ -4,7 +4,7 @@
 
 OpenClaw is an open-source AI assistant platform that goes far beyond a chatbot. It reasons autonomously, runs complex workflows, connects to existing business tools, and operates 24/7 across Telegram, WhatsApp, Discord, Slack, email, and more. Think of it as hiring a senior AI employee rather than installing a widget.
 
-Jess Mason runs OpenClaw Consultant as the consulting arm. He is also Chief Agent Architect at Cyndra AI (cyndra.ai), which builds AI employees that show up where teams already work — Slack, Teams, Telegram, WhatsApp. He has a YouTube channel (@JessAutomates) where he teaches OpenClaw to thousands of people.
+Jess Mason runs OpenClaw Consultant. He is co-founder and Chief Agent Architect at Cyndra AI, where he leads team training. He teaches OpenClaw on YouTube (@JessAutomates).
 
 The consulting engagement covers four stages: (1) Discovery — mapping your business, tools, and goals; (2) Custom Roadmap & Prompt Package — written plan plus prompts built for your exact operations; (3) Full Setup & Integration — deploying on a dedicated Mac Mini or VPS, connecting CRM, email, calendar, messaging, and databases; (4) Training & Ongoing Support — hands-on handoff and continuous refinement.
 
@@ -24,6 +24,6 @@ Pricing starts at $1,997 for a barebones setup. Priced by the value of the role 
 
 ## Optional
 
-- [Cyndra AI](https://cyndra.ai): AI employees that plug into Slack, Teams, Telegram, and WhatsApp. Jess is Chief Agent Architect.
+- [Cyndra AI](https://www.cyndra.ai/about): Jess Mason leads team training and helps teams build and review AI workflows in their existing tools.
 - [YouTube — @JessAutomates](https://www.youtube.com/@JessAutomates): Free tutorials on OpenClaw setup, optimization, and real business use cases
 - [Skool Community](https://www.skool.com/openclaw-mastery): Paid community for OpenClaw users — $49/month
